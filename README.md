@@ -31,3 +31,46 @@ python3 -m unittest discover -v
 ```
 
 The suite checks tie handling, single-key inputs and the CLI. [Reference comparisons](test_quality.py) independently score all layouts for 40 seeded samples and exercise the 50,000-symbol limit. The CLI accepts one JSON request up to 64 KiB. Invalid input returns a JSON error on standard error and exit code 2.
+
+---
+
+## Architecture & Repository Map
+
+```mermaid
+flowchart TD
+    root["KeyReach"]
+    root --> n0["app.py: Application entrypoint"]
+    root --> n1["example.json: Structured JSON data / confi"]
+    root --> n2["test_app.py: Automated test module"]
+    root --> n3["test_quality.py: Automated test module"]
+    root --> tests["Tests & Verification"]
+```
+
+## Project Overview
+
+| Attribute | Details |
+| --- | --- |
+| **Repository** | `KeyReach` |
+| **Status** | Active repository |
+| **Files (tracked scope)** | 6 |
+| **Primary Languages** | Python (3) |
+| **Tests** | Included |
+| **CI / Workflows** | Not configured |
+| **License** | Not specified |
+
+## Repository Structure
+
+| Path | Type | Files | Purpose |
+| --- | --- | ---: | --- |
+| `.gitignore` | File | 1 | Git ignore rules |
+| `app.py` | File | 1 | Application entrypoint |
+| `example.json` | File | 1 | Structured JSON data / config |
+| `README.md` | File | 1 | Project documentation |
+| `test_app.py` | File | 1 | Automated test module |
+| `test_quality.py` | File | 1 | Automated test module |
+
+## Quick Reference Commands
+
+| Task | Command |
+| --- | --- |
+| **Run tests** | `python3 -m unittest discover -p 'test*.py'` |
